@@ -32,8 +32,8 @@ section{box-shadow:0 3px 12px #11272008;border:1px solid var(--line);padding:cla
 }
 @media(max-width:470px){nav{width:100%;justify-content:space-between}nav button{flex:1;padding-inline:5px}#painScale{gap:3px}#painScale button{font-size:.82rem}}
 @media print{#datebar,#entry,#dayPlot,#history,header{display:none}#reports{display:block}}
-</style>
-<main><header><div class="brand"><span class="mark" aria-hidden="true">◈</span><h1>Migraine Diary</h1></div><nav class="row"><button type="button" data-view="daily">Daily log</button><button type="button" data-view="reports">Reports</button><button type="button" data-view="backup">Backup</button></nav><p id="status" role="status" class="muted"></p></header>
+#reports>section{min-width:0}#dailyTable td:last-child{min-width:13em;white-space:pre-line}.no-print+.no-print{margin-top:10px}@media print{#reports section{break-inside:auto;margin-bottom:12px}.table{overflow:visible}#periodChart{min-width:0!important}tr{break-inside:avoid}}#periodChart{height:248px}#lifestyle{display:grid;gap:14px;margin-top:16px}.habitFields{margin-top:18px}.habitFields label select{display:block;margin-top:5px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem}.legend i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.35em}.trendPlot{width:100%;min-width:490px;height:auto;display:block}.trendPlot text{font:12px system-ui;fill:var(--ink)}@media(max-width:470px){nav{display:grid!important;grid-template-columns:repeat(4,1fr)}nav button{min-width:0}}@media print{.trendPlot{min-width:0}}</style>
+<main><header><div class="brand"><span class="mark" aria-hidden="true">◈</span><h1>Migraine Diary</h1></div><nav class="row"><button type="button" data-view="daily">Daily log</button><button type="button" data-view="lifestyle">Lifestyle</button><button type="button" data-view="reports">Reports</button><button type="button" data-view="backup">Backup</button></nav><p id="status" role="status" class="muted"></p></header>
 <div id="daily"><section id="datebar"><h2 id="dayLabel">Daily log</h2>
 <div class="row"><button id="prev" aria-label="Previous day">‹</button><label>Date <input id="date" type="date"></label><button id="next" aria-label="Next day">›</button><button id="today">Today</button></div>
 </section><section id="entry"><h2 id="entryTitle">Log a change</h2><div class="row" id="slots"></div>
@@ -45,7 +45,8 @@ section{box-shadow:0 3px 12px #11272008;border:1px solid var(--line);padding:cla
 <div class="row savebar"><button class="primary">Save entry</button><button type="button" id="cancel" hidden>Cancel edit</button><a href="#dailySettings">Set daily triggers and sleep</a></div></form></section>
 <section id="dailySettings"><h2>Daily triggers and sleep</h2><form id="dayForm"><label>Sleep quality <select id="sleep"></select></label><div class="chips" id="triggers"></div><label>Other suspected trigger <input id="otherTrigger" maxlength="120"></label><div class="row" style="margin-top:10px"><button>Save daily details</button></div></form></section>
 <section id="dayPlot"><h2>24-hour pain profile</h2><div class="chart-key"><span><b>●</b> Logged score</span><span>Line shows carried-forward pain</span></div><canvas id="dayChart" role="img"></canvas><p class="muted" id="daySummary"></p></section><section id="history"><h2>Timeline</h2><div id="timeline"></div></section></div>
-<div id="reports" hidden><section><h2>Headache report</h2><div class="row"><label>Period <select id="period"><option value="week">Week</option><option value="month">Month</option></select></label><label>Reference date <input id="reference" type="date"></label><button id="print" class="no-print">Print / Save PDF</button></div><p id="range"></p><div id="counts" class="stats"></div></section><section><h2>Daily maximum, minimum and average</h2><p class="muted">● Maximum · ○ Minimum · ◆ Time-weighted average</p><canvas id="periodChart" role="img"></canvas><div id="dailyTable" class="table"></div></section><section><h2>Patterns in this period</h2><div id="patterns" class="grid"></div></section><section><p class="muted">The first pain score fills the day from midnight until the next recorded score. Each later score holds until the next change or midnight. A new attack starts when pain rises above zero, or when a logged day begins with pain after a zero or unrecorded day. Positive pain across consecutive recorded days counts as one ongoing attack. Days without a pain score are unrecorded.</p></section></div>
+<div id="lifestyle" hidden><section><h2>Daily habits</h2><label>Diary date <input type="date" id="lifeDate" required></label><div class="grid habitFields"><div><label>Exercise done<select id="exercise"><option value="">Unrecorded</option><option value="yes">Yes</option><option value="no">No</option></select></label><div id="exerciseTypes" class="chips" aria-label="Exercise done details" hidden></div></div><div><label>Healthy diet followed<select id="diet"><option value="">Unrecorded</option><option value="yes">Yes</option><option value="no">No</option></select></label></div><div><label>Junk food or other exposure<select id="junk"><option value="">Unrecorded</option><option value="yes">Yes</option><option value="no">No</option></select></label><div id="junkTypes" class="chips" aria-label="Junk food or other exposure details" hidden></div></div></div><p class="muted">Answers save as you change them. Select any applicable types after choosing Yes.</p></section><section><h2>Weekly weight</h2><p id="weekLabel"></p><form id="weightForm" class="row"><label>Weight (kg) <input id="weight" type="number" min="0.1" step="0.1" required></label><button>Save weight</button><button id="removeWeight" type="button">Clear weight</button></form><p id="weightNote" class="muted"></p></section></div>
+<div id="reports" hidden><section><h2>Headache report</h2><div class="row no-print"><label>Period <select id="period"><option value="month">Monthly</option><option value="year">Yearly</option><option value="week">Weekly</option><option value="custom">Custom dates</option></select></label></div><div class="row no-print"><label>From <input id="fromDate" type="date"></label><label>To <input id="toDate" type="date"></label><button id="print" class="no-print">Print / Save PDF</button></div><p id="range"></p><div id="counts" class="stats"></div></section><section><h2>Daily maximum, minimum and average</h2><p class="muted">● Maximum · ○ Minimum · ◆ Time-weighted average</p><p class="muted">M = medication recorded · S = pain reached zero without logged medication (presumed spontaneous) · R = pain reached zero after logged medication · ? = medication and zero first logged together.</p><p id="habitLegend" class="legend"></p><div class="table"><canvas id="periodChart" role="img"></canvas></div></section><section><h2>Lifestyle and headache trends</h2><div id="habitCounts" class="stats"></div><p id="trendNote" class="muted"></p><div id="trendLegend" class="legend"></div><div id="trendGraph" class="table"></div><details><summary>Trend values and recording coverage</summary><div id="trendValues" class="table"></div></details></section><section><h2>Fresh headache onsets</h2><div class="stats" id="onsets"></div><p class="muted">Grouped by the first positive pain note. Continuous pain across midnight counts once. After a gap in scored days, the first positive note starts a new observed episode.</p></section><section><h2>Daily headache detail</h2><div id="dailyTable" class="table"></div></section><section><h2>Patterns in this period</h2><div id="patterns" class="grid"></div></section><section><p class="muted">Duration runs from the first positive pain note to the next score of 0, 1 or 2. For an overnight episode, time is split at midnight. An open interval shows only time observed through its last score. Zero markers track the later transition to pain-free even if the duration ended at 1 or 2. Medication timing alone cannot establish the cause of relief.</p><p class="muted">For the time-weighted average, the first pain score fills the day from midnight until the next recorded score. Each later score holds until the next change or midnight. A new attack starts when pain rises above zero, or when a logged day begins with pain after a zero or unrecorded day. Positive pain across consecutive recorded days counts as one ongoing attack. Days without a pain score are unrecorded.</p></section></div>
 <div id="backup" hidden><section><h2>Backup</h2>
 <div class="backup-actions">
 <div><strong>Google Drive</strong><p>Updates the same backup in your Migraine Diary folder.</p><button class="primary" id="driveSave">Save to Google Drive</button></div>
@@ -63,6 +64,7 @@ section{box-shadow:0 3px 12px #11272008;border:1px solid var(--line);padding:cla
 const $=id=>document.getElementById(id);
 const key='parth-migraine-html-v1';
 const list={
+exerciseTypes:['Yoga','Walk','Strength','Physio'],junkTypes:['Junk food','Alcohol','Smoking','Excess caffeine'],
 symptoms:['Visual aura','Sensory aura / tingling','Speech disturbance','Nausea','Vomiting','Light sensitivity','Sound sensitivity','Smell sensitivity','Dizziness / vertigo','Brain fog','Fatigue','Neck stiffness','Scalp sensitivity','Ear fullness','Tinnitus','Blurred vision','Watery eye','Nasal congestion','Yawning'],
 locations:['Forehead','Temple','Above eyebrow','Behind eye','Top of head','Back of head / occiput','Neck','Jaw / face','Diffuse'],
 relief:['Medication','Rest','Sleep','Dark / quiet room','Meditation / breathing','Massage','Food','Water / hydration','Cold pack','Heat','Posture change','Left cold environment','Gentle movement'],
@@ -132,7 +134,7 @@ const dec=n=>n.toFixed(1);
 function chart(id,max,labels,draw,description){
  const canvas=$(id);canvas.setAttribute('aria-label',description);
  const width=canvas.clientWidth;if(!width)return;
- const height=238, scale=devicePixelRatio||1;canvas.width=width*scale;canvas.height=height*scale;
+ const height=id==='periodChart'?248:238, scale=devicePixelRatio||1;canvas.width=width*scale;canvas.height=height*scale;
  const c=canvas.getContext('2d');c.scale(scale,scale);const style=getComputedStyle(document.documentElement);
  const ink=style.getPropertyValue('--mute'),line=style.getPropertyValue('--line'),accent=style.getPropertyValue('--accent');
  const x=t=>31+(width-43)*t/max,y=p=>201-17*p;
@@ -172,11 +174,151 @@ function renderDay(syncFields=true){
  c.fillStyle=accent;for(const e of a.scores){c.beginPath();c.arc(x(minutes(e.time)),y(e.pain),4,0,Math.PI*2);c.fill();}
  },$('daySummary').textContent);
 }
+const habitSeries=[['exercise','Exercise','#16866c'],['diet','Healthy diet','#537bd7'],['junk','Junk / exposure','#dc792b']];
+const trendSeries=[...habitSeries,['pain','Headache','#b64b82'],['kg','Weight','#8771b9']];
+const weekStart=s=>shift(s,-((new Date(s+'T12:00').getDay()+6)%7));
+const typeFields={exercise:'exerciseTypes',junk:'junkTypes'};
+function validLifestyle(d){
+ if(d.weighIn!==undefined){
+  const w=d.weighIn;
+  if(!w||!Number.isFinite(w.kg)||w.kg<=0||!/^\d{4}-\d{2}-\d{2}$/.test(w.date)||dateString(new Date(w.date+'T12:00'))!==w.date)return false;
+ }
+ if(d.habits===undefined)return true;
+ return d.habits&&typeof d.habits==='object'&&!Array.isArray(d.habits)&&Object.entries(d.habits).every(([k,h])=>habitSeries.some(([id])=>id===k)&&h&&['yes','no'].includes(h.answer)&&Array.isArray(h.types)&&h.types.every(t=>list[typeFields[k]]?.includes(t))&&(h.answer==='yes'||!h.types.length));
+}
+function renderLifestyle(){
+ const s=$('lifeDate').value;if(!s)return;
+ for(const [id] of habitSeries){
+  const h=day(s).habits?.[id],types=typeFields[id];
+  $(id).value=h?.answer||'';
+  if(types){$(types).hidden=h?.answer!=='yes';selectChecks(types,h?.types||[]);}
+ }
+ const start=weekStart(s),w=day(start).weighIn;
+ $('weekLabel').textContent=start+' through '+shift(start,6);
+ $('weight').value=w?.kg??'';$('removeWeight').hidden=!w;
+ $('weightNote').textContent=w?'Recorded '+w.date+'. Saving replaces this week’s measurement.':'One measurement per Monday–Sunday week.';
+}
+function saveHabit(id){
+ const s=$('lifeDate').value;if(!s||s>today())return;
+ const h=editable(s).habits??={},answer=$(id).value,types=typeFields[id];
+ if(answer)h[id]={answer,types:answer==='yes'&&types?checked(types):[]};else delete h[id];
+ if(types){$(types).hidden=answer!=='yes';if(answer!=='yes')selectChecks(types,[]);}
+ commit();
+}
+for(const [id] of habitSeries){$(id).onchange=()=>saveHabit(id);if(typeFields[id])$(typeFields[id]).onchange=()=>saveHabit(id);}
+$('lifeDate').onchange=()=>{if(!$('lifeDate').value||$('lifeDate').value>today())$('lifeDate').value=today();setDay($('lifeDate').value);renderLifestyle();};
+$('weightForm').onsubmit=e=>{e.preventDefault();const date=$('lifeDate').value,kg=$('weight').valueAsNumber;
+ if(!date||date>today()||!Number.isFinite(kg)||kg<=0)return;
+ editable(weekStart(date)).weighIn={date,kg};commit();renderLifestyle();};
+$('removeWeight').onclick=()=>{const s=$('lifeDate').value;if(s&&confirm('Clear the recorded weight for this week?')){delete editable(weekStart(s)).weighIn;commit();renderLifestyle();}};
+function legend(id,series){for(const [,name,color] of series){const label=el('span'),dot=el('i');dot.style.background=color;label.append(dot,document.createTextNode(name));$(id).append(label);}}
+legend('habitLegend',habitSeries);legend('trendLegend',trendSeries);
+function trendBuckets(dates,monthly){
+ const groups=new Map();
+ for(const s of dates){
+  const key=monthly?s.slice(0,7):weekStart(s);
+  if(!groups.has(key))groups.set(key,{label:monthly?key:s,counts:{},weights:[]});
+  const g=groups.get(key),d=day(s),p=calc(s);
+  for(const [id] of trendSeries.slice(0,4)){
+   const answer=id==='pain'?(p?(p.max>0?'yes':'no'):null):d.habits?.[id]?.answer;
+   const c=g.counts[id]??=[0,0];if(answer){c[1]++;if(answer==='yes')c[0]++;}
+  }
+  const w=day(weekStart(s)).weighIn;if(w?.date===s)g.weights.push(w.kg);
+ }
+ return [...groups.values()];
+}
+function renderTrends(dates){
+ const monthly=$('period').value==='year'||dates.length>92,groups=trendBuckets(dates,monthly);
+ $('trendNote').textContent=(monthly?'Monthly':'Weekly')+' points. Each percentage uses only days with that item recorded. Weight is the mean of recorded weigh-ins in kg. Gaps indicate missing records. Trends show timing, not causation.';
+ $('habitCounts').replaceChildren();
+ for(const [id,label] of [['exercise','Exercise days'],['diet','Healthy diet days'],['junk','Junk / exposure days']]){
+  const totals=groups.reduce(([y,n],g)=>[y+g.counts[id][0],n+g.counts[id][1]],[0,0]);
+  const card=el('div');card.className='stat';card.append(el('strong',totals.join(' / ')),el('span',label+' / answered days'));$('habitCounts').append(card);
+ }
+ const values=groups.map(g=>trendSeries.map(([id])=>id==='kg'?(g.weights.length?g.weights.reduce((a,b)=>a+b,0)/g.weights.length:null):g.counts[id][1]?100*g.counts[id][0]/g.counts[id][1]:null));
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),W=Math.max(550,groups.length*56+70);
+ function shape(tag,attrs,caption){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(caption!=null)n.textContent=caption;svg.append(n);return n;}
+ svg.setAttribute('viewBox','0 0 '+W+' 300');svg.setAttribute('class','trendPlot');svg.setAttribute('role','img');svg.setAttribute('aria-label','Habit and headache percentages, with weight in kg below on the same time axis');
+ const x=i=>55+(W-85)*(groups.length===1 ? 0.5 : i/(groups.length-1));
+ const weights=values.map(v=>v[4]).filter(v=>v!==null),low=weights.length?Math.floor(Math.min(...weights))-1:0,high=weights.length?Math.ceil(Math.max(...weights))+1:1;
+ const y=(v,j)=>j===4?250-(v-low)*64/(high-low):140-v;
+ function gridline(v,j,label){const h=y(v,j);shape('line',{x1:48,x2:W-21,y1:h,y2:h,stroke:'var(--line)'});shape('text',{x:43,y:h+4,'text-anchor':'end'},label);}
+ [0,50,100].forEach(v=>gridline(v,0,v+'%'));shape('text',{x:8,y:171},'Weight (kg)');
+ if(weights.length){gridline(low,4,low);gridline(high,4,high);}else shape('text',{x:55,y:220},'No weigh-ins recorded');
+ trendSeries.forEach(([,name,color],j)=>{let previous=null;
+  values.forEach((v,i)=>{const n=v[j];if(n===null){previous=null;return;}const a=x(i),b=y(n,j);
+   if(previous)shape('line',{x1:previous[0],y1:previous[1],x2:a,y2:b,stroke:color,'stroke-width':2});
+   const dot=shape('circle',{cx:a,cy:b,r:3.6,fill:color});const title=document.createElementNS(ns,'title');title.textContent=groups[i].label+' · '+name+' '+n.toFixed(1)+(j===4?' kg':'%');dot.append(title);previous=[a,b];});
+ });
+ const tab=el('table'),header=el('tr');for(const name of [monthly?'Month':'Week from',...trendSeries.map(s=>s[1])])header.append(el('th',name));tab.append(header);
+ groups.forEach((g,i)=>{shape('text',{x:x(i),y:280,'text-anchor':'middle'},monthly?g.label.slice(2):g.label.slice(5));const row=el('tr');row.append(el('td',g.label));
+  trendSeries.forEach(([id],j)=>row.append(el('td',values[i][j]===null?'—':id==='kg'?values[i][j].toFixed(1)+' kg ('+g.weights.length+')':g.counts[id].join('/')+' · '+Math.round(values[i][j])+'%')));tab.append(row);});
+ $('trendGraph').replaceChildren(svg);$('trendValues').replaceChildren(tab);
+}
+
+function setPeriod(){
+ const end=today(), mode=$('period').value;
+ if(mode!=='custom'){
+  $('fromDate').value=mode==='year'?end.slice(0,4)+'-01-01':mode==='month'?end.slice(0,8)+'01':shift(end,-((new Date(end+'T12:00').getDay()+6)%7));
+  $('toDate').value=end;
+ }
+}
 function periodDates(){
- const s=$('reference').value||today();let start,n;
- if($('period').value==='week'){start=shift(s,-((new Date(s+'T12:00').getDay()+6)%7));n=7;}
- else{start=s.slice(0,8)+'01';const d=new Date(start+'T12:00');d.setMonth(d.getMonth()+1);d.setDate(0);n=d.getDate();}
- return Array.from({length:n},(_,i)=>shift(start,i)).filter(s=>s<=today());
+ const start=$('fromDate').value,end=$('toDate').value,dates=[];
+ if(!start||!end||end<start||end>today())return dates;
+ for(let s=start;s<=end;s=shift(s,1))dates.push(s);
+ return dates;
+}
+const elapsed=n=>Math.floor(n/60)+'h '+(n%60)+'m';
+function episodeDetail(dates){
+ const rows=new Map(dates.map(s=>[s,{marks:new Set(),zero:[],parts:[],minutes:0}]));
+ const bins=[0,0,0,0];
+ let previousDay,positive=false,treated=false,interval=null,last;
+ function finish(end,closed){
+  if(!interval)return;
+  const start=interval;
+  for(let d=start.date;d<=end.date;d=shift(d,1)){
+   const row=rows.get(d);
+   if(!row)continue;
+   const left=d===start.date?minutes(start.time):0,right=d===end.date?minutes(end.time):1440;
+   row.minutes+=right-left;
+   const label=d===end.date?(closed?' ('+end.pain+')':' · open'):' · continues';
+   row.parts.push((d===start.date?start.time:'00:00')+'–'+(d===end.date?end.time:'24:00')+' · '+elapsed(right-left)+label);
+  }
+  interval=null;
+ }
+ for(const date of Object.keys(data).sort()){
+  if(date>dates.at(-1))break;
+  const entries=day(date).entries;
+  if(!entries.some(e=>e.pain!=null)){
+   if(entries.some(e=>e.med))rows.get(date)?.marks.add('M');
+   continue;
+  }
+  if(previousDay!==shift(date,-1)){if(interval)finish(last,false);positive=false;treated=false;}
+  const row=rows.get(date);
+  for(const e of entries){
+   if(e.med)row?.marks.add('M');
+   if(e.pain!=null){
+    const point={date,time:e.time,pain:e.pain};
+    if(e.pain>0&&!positive){
+     const h=Number(e.time.slice(0,2));
+     if(row)bins[h>=6&&h<12?0:h>=12&&h<18?1:h>=18&&h<22?2:3]++;
+     interval=point;positive=true;treated=false;
+    }else if(interval&&e.pain<=2)finish(point,true);
+    else if(!interval&&e.pain>2)interval=point;
+    if(e.pain===0&&positive){
+     const mark=treated?'R':e.med?'?':'S';
+     row?.marks.add(mark);row?.zero.push(e.time+' '+mark);
+     positive=false;treated=false;
+    }
+    last=point;
+   }
+   if(e.med&&positive)treated=true;
+  }
+  previousDay=date;
+ }
+ if(interval)finish(last,false);
+ return {rows,bins};
 }
 function stats(dates){
  let attacks=0,free=0,missing=0,painDays=0;const bags=Object.fromEntries(['Medication','Suspected triggers','Relieving factors','Associated symptoms'].map(k=>[k,new Map()]));
@@ -193,19 +335,34 @@ function stats(dates){
  return {attacks,free,missing,painDays,bags};
 }
 function renderReport(){
- const dates=periodDates();if(!dates.length)return;
+ const dates=periodDates();if(!dates.length){
+ $('range').textContent='Choose a start date and an end date from that day through today.';
+ for(const section of $('reports').querySelectorAll('section'))section.hidden=section!==$('range').closest('section');
+ $('counts').replaceChildren();return;}
+ for(const section of $('reports').querySelectorAll('section'))section.hidden=false;
+ renderTrends(dates);
+ const {rows,bins}=episodeDetail(dates);
+ $('onsets').replaceChildren();
+ ['Morning 06:00–11:59','Afternoon 12:00–17:59','Evening 18:00–21:59','Night 22:00–05:59'].forEach((label,i)=>{
+ const box=el('div');box.className='stat';box.append(el('strong',bins[i]),el('span',label));$('onsets').append(box);});
  const st=stats(dates);
  $('range').textContent=dates[0]+' to '+dates.at(-1);
  $('counts').replaceChildren();
- for(const [label,value] of [['Attacks started',st.attacks],['Headache days',st.painDays],['Headache-free days',st.free],['No pain score logged',st.missing],['Medication days',dates.filter(s=>day(s).entries.some(e=>e.med)).length]]){
+ for(const [label,value] of [['Attacks started',st.attacks],['Headache days',st.painDays],['Mild headache days (peak 1–3)',dates.filter(s=>{const a=calc(s);return a&&a.max>0&&a.max<=3;}).length],['Headache-free days',st.free],['No pain score logged',st.missing],['Medication days',dates.filter(s=>day(s).entries.some(e=>e.med)).length]]){
  const node=el('div');node.className='stat';node.append(el('strong',value),el('span',label));$('counts').append(node);}
  const table=el('table');const heading=el('tr');
- for(const v of ['Date','Max','Min','Average','Sleep'])heading.append(el('th',v));
+ for(const v of ['Date','Max','Min','Average','Sleep','Medication','Reached zero','Habits','Observed duration (end score)'])heading.append(el('th',v));
  table.append(heading);const averages=dates.map(calc);
- dates.forEach((s,i)=>{const a=averages[i],row=el('tr');for(const v of [s,a?.max??'—',a?.min??'—',a?dec(a.avg):'—',day(s).sleep??'—'])row.append(el('td',v));table.append(row);});
+ dates.forEach((s,i)=>{const a=averages[i],row=el('tr');for(const v of [s,a?.max??'—',a?.min??'—',a?dec(a.avg):'—',day(s).sleep??'—',day(s).entries.filter(e=>e.med).map(e=>e.time+' '+e.med).join(', ')||'—',rows.get(s).zero.join(', ')||'—',habitSeries.filter(([id])=>day(s).habits?.[id]).map(([id,label])=>label+' '+day(s).habits[id].answer).join(' · ')||'—',rows.get(s).parts.length?['Total '+elapsed(rows.get(s).minutes),...rows.get(s).parts].join('\n'):(a?.max===0?'0h 0m':'—')])row.append(el('td',v));table.append(row);});
  $('dailyTable').replaceChildren(table);
- const labels=dates.flatMap((d,i)=>dates.length<=7||i%5===0?[[i+.5,d.slice(8)]]:[]);
+ $('periodChart').style.minWidth=Math.min(10000,dates.length*20)+'px';
+ const labels=dates.flatMap((d,i)=>dates.length<=7||i%5===0?[[i+.5,(dates.length>31?d.slice(5):d.slice(8))]]:[]);
  chart('periodChart',dates.length,labels,(c,x,y,accent,ink)=>{
+ dates.forEach((s,i)=>{const marks=rows.get(s).marks;c.fillStyle=ink;
+ habitSeries.forEach(([key,,color],j)=>{if(day(s).habits?.[key]?.answer==='yes'){
+ c.fillStyle=color;c.beginPath();c.arc(x(i+.5)+(j-1)*5,238,2.4,0,2*Math.PI);c.fill();}});c.fillStyle=ink;
+ c.fillText(marks.has('M')?'M':'',x(i+.5),12);
+ c.fillText([...marks].filter(v=>v!=='M').join(''),x(i+.5),25);});
  averages.forEach((a,i)=>{if(!a)return;const px=x(i+.5);c.strokeStyle=ink;c.globalAlpha=.45;c.lineWidth=3;c.beginPath();c.moveTo(px,y(a.min));c.lineTo(px,y(a.max));c.stroke();
  c.globalAlpha=1;c.strokeStyle=ink;c.lineWidth=1.4;c.beginPath();c.arc(px,y(a.min),4.5,0,Math.PI*2);c.stroke();
  c.fillStyle=accent;c.beginPath();c.arc(px,y(a.max),3,0,Math.PI*2);c.fill();c.save();c.translate(px+4,y(a.avg));c.rotate(Math.PI/4);c.fillRect(-2.5,-2.5,5,5);c.restore();});
@@ -221,14 +378,14 @@ function renderReport(){
 function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
 const backupJson=()=>JSON.stringify({version:1,exportedAt:new Date().toISOString(),days:data},null,2);
 $('download').onclick=()=>download('migraine-backup-'+today()+'.json',backupJson(),'application/json');
-function exportCsv(){const rows=[['Date','Time','Headache','Neck pain','Side','Locations','Symptoms','Other symptom/location','Medication','Dose','Relief','Other relief','Notes','Daily sleep','Daily triggers','Other trigger']];
- for(const s of Object.keys(data).sort()){const d=day(s);for(const e of d.entries.length?d.entries:[{}])rows.push([s,e.time,e.pain,e.neck,e.side,e.locations?.join('; '),e.symptoms?.join('; '),e.other,e.med,e.dose,e.relief?.join('; '),e.otherRelief,e.notes,d.sleep,d.triggers.join('; '),d.otherTrigger]);}
+function exportCsv(){const rows=[['Date','Time','Headache','Neck pain','Side','Locations','Symptoms','Other symptom/location','Medication','Dose','Relief','Other relief','Notes','Daily sleep','Daily triggers','Other trigger','Exercise','Exercise types','Healthy diet','Junk or exposure','Exposure types','Weight (kg)','Weigh-in date']];
+ for(const s of Object.keys(data).sort()){const d=day(s);for(const e of d.entries.length?d.entries:[{}])rows.push([s,e.time,e.pain,e.neck,e.side,e.locations?.join('; '),e.symptoms?.join('; '),e.other,e.med,e.dose,e.relief?.join('; '),e.otherRelief,e.notes,d.sleep,d.triggers.join('; '),d.otherTrigger,d.habits?.exercise?.answer,d.habits?.exercise?.types?.join('; '),d.habits?.diet?.answer,d.habits?.junk?.answer,d.habits?.junk?.types?.join('; '),d.weighIn?.kg,d.weighIn?.date]);}
  download('migraine-log-'+today()+'.csv','\uFEFF'+rows.map(row=>row.map(v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}).join(',')).join('\r\n'),'text/csv');}
 $('csv').onclick=exportCsv;
 function valid(d){
  const rating=v=>v===null||Number.isInteger(v)&&v>=0&&v<=10;
  const strings=v=>Array.isArray(v)&&v.every(x=>typeof x==='string');
- return d&&rating(d.sleep)&&strings(d.triggers)&&(!('otherTrigger'in d)||typeof d.otherTrigger==='string')&&Array.isArray(d.entries)&&d.entries.every(e=>e&&typeof e.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time)&&rating(e.pain)&&rating(e.neck)&&['side','other','med','dose','otherRelief','notes'].every(k=>typeof e[k]==='string')&&['locations','symptoms','relief'].every(k=>strings(e[k])));
+ return d&&validLifestyle(d)&&rating(d.sleep)&&strings(d.triggers)&&(!('otherTrigger'in d)||typeof d.otherTrigger==='string')&&Array.isArray(d.entries)&&d.entries.every(e=>e&&typeof e.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time)&&rating(e.pain)&&rating(e.neck)&&['side','other','med','dose','otherRelief','notes'].every(k=>typeof e[k]==='string')&&['locations','symptoms','relief'].every(k=>strings(e[k])));
 }
 const undoKey=key+'-before-restore';
 let undoSnapshot=null;
@@ -244,13 +401,13 @@ $('undoRestore').onclick=()=>{
 $('restoreMode').onchange=()=>{
  $('restoreHint').textContent=$('restoreMode').value==='replace'
   ?'Use this when switching devices. The snapshot includes your latest edits and deletions.'
-  :'Combine logs with different entry times. This device keeps its version of any entry with the same date and time.';
+  :'Combine logs with different entry times. This device keeps its version of matching time entries, answered habits and weekly weights.';
 };
 function importBackup(raw,label){
  const pack=JSON.parse(raw);
  if(pack.version!==1||!pack.days||typeof pack.days!=='object'||Array.isArray(pack.days))throw Error();
  const incoming=Object.entries(pack.days);
- if(incoming.some(([s,d])=>!/^\d{4}-\d{2}-\d{2}$/.test(s)||dateString(new Date(s+'T12:00'))!==s||!valid(d)))throw Error();
+ if(incoming.some(([s,d])=>!/^\d{4}-\d{2}-\d{2}$/.test(s)||dateString(new Date(s+'T12:00'))!==s||!valid(d)||(d.weighIn&&weekStart(d.weighIn.date)!==s)))throw Error();
  if($('restoreMode').value==='replace'){
   if(Object.keys(data).length&&!confirm('Replace the diary on this device with this snapshot? You can undo this restore from Backup.'))return;
   undoSnapshot=JSON.stringify(data);
@@ -258,7 +415,7 @@ function importBackup(raw,label){
   $('undoRestore').hidden=false;
   data=Object.fromEntries(incoming.map(([s,d])=>[s,{...d,entries:[...new Map(d.entries.map(e=>[e.time,e])).values()].sort((a,b)=>a.time.localeCompare(b.time))}]));
  }else for(const [s,d] of incoming){const old=day(s);const merged=new Map(d.entries.map(e=>[e.time,e]));for(const e of old.entries)merged.set(e.time,e);
- data[s]={entries:[...merged.values()].sort((a,b)=>a.time.localeCompare(b.time)),sleep:old.sleep??d.sleep,triggers:[...new Set([...old.triggers,...d.triggers])],otherTrigger:[...new Set([old.otherTrigger,d.otherTrigger].filter(Boolean))].join('; ')};}
+ data[s]={habits:{...d.habits,...old.habits},weighIn:old.weighIn??d.weighIn,entries:[...merged.values()].sort((a,b)=>a.time.localeCompare(b.time)),sleep:old.sleep??d.sleep,triggers:[...new Set([...old.triggers,...d.triggers])],otherTrigger:[...new Set([old.otherTrigger,d.otherTrigger].filter(Boolean))].join('; ')};}
  commit();clearEntry();renderDay();info('Imported '+label+' · '+incoming.length+' date'+(incoming.length===1?'':'s')+'.');
 }
 $('chooseBackup').onclick=()=>$('restore').click();
@@ -363,9 +520,10 @@ $('date').onchange=()=>setDay($('date').value);
 $('prev').onclick=()=>setDay(shift($('date').value||today(),-1));
 $('next').onclick=()=>setDay(shift($('date').value||today(),1));
 $('today').onclick=()=>setDay(today());
-$('period').onchange=renderReport;$('reference').onchange=renderReport;$('print').onclick=()=>window.print();
-function switchView(name){view=name;for(const id of ['daily','reports','backup'])$(id).hidden=id!==name;for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===name);if(name==='daily')renderDay();if(name==='reports')renderReport();}
+$('period').onchange=()=>{setPeriod();renderReport();};
+for(const id of ['fromDate','toDate'])$(id).onchange=()=>{$('period').value='custom';renderReport();};$('print').onclick=()=>window.print();
+function switchView(name){view=name;for(const id of ['daily','lifestyle','reports','backup'])$(id).hidden=id!==name;for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===name);if(name==='lifestyle'){ $('lifeDate').value=$('date').value;renderLifestyle(); }if(name==='daily')renderDay();if(name==='reports')renderReport();}
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>switchView(b.dataset.view);
 window.addEventListener('resize',()=>{if(view==='daily')renderDay(false);if(view==='reports')renderReport();});
-$('date').max=$('reference').max=$('reference').value=today();setDay(today());switchView('daily');
+$('lifeDate').max=$('date').max=$('fromDate').max=$('toDate').max=today();setPeriod();setDay(today());switchView('daily');
 </script></html>
